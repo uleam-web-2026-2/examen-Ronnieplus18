@@ -42,3 +42,13 @@
 | iPhone y Android (Alfredo, Damián) | PWA en Svelte | Un solo código para Android sencillos y iPhone | Flutter, React Native o apps nativas |
 | Feria sin cupos ni deudas; cada vendedor sus clientes (Don Tobías, Alfredo) | Roles y RLS | La base niega las filas | Solo ocultar botones |
 
+
+## Reunión 3
+
+| Cambio | Qué tocó | Fuente |
+| --- | --- | --- |
+| Ver el cupo disponible en cada entrega, con aviso si lo supera | superaCupo, Pedidos.svelte, disparador sumar_saldo (5_reunion3.sql) | Alfredo, reunión 3 |
+| Pedidos sin señal que suben al volver (ya estaba desde la reunión 2) | cola en datos.ts | Alfredo, reunión 3 |
+| Precios distintos según el cliente | precios por lista (5_reunion3.sql) | Reunión 3 |
+| En la feria solo efectivo | venderEnFeria, Feria.svelte, tabla ventas_feria | Reunión 3 |
+| El cliente ve la cantidad de productos | Catalogo.svelte | Reunión 3 |

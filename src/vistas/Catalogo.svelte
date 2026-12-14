@@ -7,5 +7,5 @@
 <h2>Catálogo</h2>
 <input placeholder="Buscar" bind:value={texto} />
 <ul>{#each filtrarCatalogo(productos, texto) as p}
-  <li>{p.nombre} · ${precios.find((x) => x.producto_codigo === p.codigo && x.lista === "publico")?.precio ?? "consultar"} · {p.existencia ? "disponible" : "agotado"}</li>
+  <li>{p.nombre} · ${precios.find((x) => x.producto_codigo === p.codigo && x.lista === "publico")?.precio ?? "consultar"} · {p.existencia ?? 0} unidades</li>
 {/each}</ul>

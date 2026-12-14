@@ -14,3 +14,4 @@ export interface Devolucion { cliente_id: number; producto_codigo: string; lote_
 export type Rol = "dueno" | "sala" | "vendedor" | "feria";
 export interface Perfil { rol: Rol; nombre: string }
 export interface PedidoNuevo { pedido: Pedido; lineas: PedidoLinea[] }
+export interface VentaFeria { id: number; producto_codigo: string; cantidad: number; total: number; forma: "efectivo" }

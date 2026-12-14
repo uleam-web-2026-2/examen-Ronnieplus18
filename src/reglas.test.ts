@@ -59,3 +59,14 @@ describe("reglas de la reunión 2", () => {
   it("modificar sin señal no duplica el pedido", () => expect(r.encolar([n(10)], n(20))).toEqual([n(20)]));
   it("el catálogo se filtra por nombre", () => expect(r.filtrarCatalogo([miel], " mie ")).toHaveLength(1));
 });
+
+describe("cambios de la reunión 3", () => {
+  const c = { tipo: "supermercado", cupo: 500, saldo: 450 } as Cliente;
+  it("avisa cuando la entrega supera el cupo disponible", () => {
+    expect([r.superaCupo(c, 50), r.superaCupo(c, 51), r.superaCupo({ ...c, tipo: "panaderia" }, 999)]).toEqual([false, true, false]);
+  });
+  it("en la feria solo efectivo", () => {
+    expect(r.venderEnFeria(1, "M500", 3, 5, "efectivo").total).toBe(15);
+    expect(() => r.venderEnFeria(1, "M500", 1, 5, "credito")).toThrow("efectivo");
+  });
+});

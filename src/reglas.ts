@@ -1,4 +1,4 @@
-import type { PedidoNuevo, Producto as P, Rol, Cliente, Devolucion, Envasado, Lote, LoteApiario, PedidoLinea, Producto, TipoCliente } from "./tipos";
+import type { VentaFeria, PedidoNuevo, Producto as P, Rol, Cliente, Devolucion, Envasado, Lote, LoteApiario, PedidoLinea, Producto, TipoCliente } from "./tipos";
 
 export const HUMEDAD_MAXIMA = 18;
 export const CAPACIDAD_TANQUE_KG = 300;
@@ -75,3 +75,11 @@ export const encolar = (cola: PedidoNuevo[], n: PedidoNuevo) => [...cola.filter(
 
 export const filtrarCatalogo = (productos: P[], texto: string) =>
   productos.filter((p) => p.nombre.toLowerCase().includes(texto.trim().toLowerCase()));
+
+export const superaCupo = (c: Cliente, monto: number) => !pagaDeContado(c.tipo) && monto > cupoDisponible(c);
+
+export function venderEnFeria(id: number, producto_codigo: string, cantidad: number, precio: number, forma: string): VentaFeria {
+  if (forma !== "efectivo") throw new Error("En la feria solo se cobra en efectivo");
+  if (!Number.isInteger(cantidad) || cantidad <= 0) throw new Error("Cantidad inválida");
+  return { id, producto_codigo, cantidad, total: Math.round(cantidad * precio * 100) / 100, forma };
+}

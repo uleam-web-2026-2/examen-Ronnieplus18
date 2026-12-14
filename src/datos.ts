@@ -36,6 +36,7 @@ export type Datos = Awaited<ReturnType<typeof leerTodo>>;
 export async function cargar(): Promise<Datos> {
   try {
     await sincronizar();
+    await subirVentas();
     const datos = await leerTodo();
     guardar("datos", datos);
     return datos;
@@ -80,3 +81,16 @@ export const crearEnlace = async (pedido_id: number) =>
   (await ok(db.from("enlaces").insert({ pedido_id }).select().single())) as { token: string; codigo: string };
 export interface Consulta { fecha_entrega: string; lineas: { producto: string; cantidad: number; entregado: number; lote: string | null }[] }
 export const verPedido = async (t: string, c: string) => (await ok(db.rpc("ver_pedido", { t, c }))) as Consulta | null;
+
+// Ventas de feria: se guardan en el celular y suben cuando hay señal.
+export const ventasPendientes = () => guardado<T.VentaFeria[]>("ventas", []);
+export async function subirVentas() {
+  for (const v of ventasPendientes()) {
+    await ok(db.from("ventas_feria").upsert(v, { ignoreDuplicates: true }));
+    guardar("ventas", ventasPendientes().filter((x) => x.id !== v.id));
+  }
+}
+export async function guardarVenta(v: T.VentaFeria) {
+  guardar("ventas", [...ventasPendientes(), v]);
+  if (navigator.onLine) await subirVentas();
+}
