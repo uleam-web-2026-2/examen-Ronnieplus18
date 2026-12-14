@@ -27,3 +27,18 @@
    Se toma: un lote en la etiqueta que guarda todos sus apiarios; así se cumple el rastreo.
 3. Factura. Damián: a tiendas y supermercados se factura con la nota firmada. Damián: a veces la contadora factura la orden entera y no cuadra.
    Se toma: facturar solo lo entregado.
+
+## Reunión 2
+
+| Requisito (fuente) | Tecnología | Por qué | Descartado |
+| --- | --- | --- | --- |
+| Catálogo para clientes (Don Tobías) | Ruta #/catalogo con filtro | Los clientes consultan precio y disponibilidad | Listas por WhatsApp: quedan viejas |
+| Patricia ve pedidos y apartados (Patricia, Alfredo) | Supabase Realtime | No depende de que Alfredo le avise | Avisos por WhatsApp |
+| Alfredo modifica un pedido (Alfredo, Patricia) | Función guardar_pedido + Realtime | Cambia el mismo pedido y Patricia lo ve | Pedido nuevo por cambio: duplica |
+| Pedidos sin señal (Alfredo) | PWA: service worker y cola local | Guarda en el celular y envía al volver la señal | App solo en línea |
+| Enlace del pedido (Alfredo) | Token, código aparte, 7 días y 5 intentos | Reenviar el enlace no basta para verlo | Enlace público |
+| Sin otro servidor (Damián) | Supabase (plan de $25) | Base, acceso, tiempo real y tareas en uno | Servidor propio: más costo |
+| Productos, existencias y precios de noche (Damián) | Tabla de carga + pg_cron | El programa no recibe datos y no hay su código | Sincronización en vivo |
+| iPhone y Android (Alfredo, Damián) | PWA en Svelte | Un solo código para Android sencillos y iPhone | Flutter, React Native o apps nativas |
+| Feria sin cupos ni deudas; cada vendedor sus clientes (Don Tobías, Alfredo) | Roles y RLS | La base niega las filas | Solo ocultar botones |
+

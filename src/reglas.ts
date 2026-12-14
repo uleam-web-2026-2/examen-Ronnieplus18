@@ -1,4 +1,4 @@
-import type { Cliente, Devolucion, Envasado, Lote, LoteApiario, PedidoLinea, Producto, TipoCliente } from "./tipos";
+import type { PedidoNuevo, Producto as P, Rol, Cliente, Devolucion, Envasado, Lote, LoteApiario, PedidoLinea, Producto, TipoCliente } from "./tipos";
 
 export const HUMEDAD_MAXIMA = 18;
 export const CAPACIDAD_TANQUE_KG = 300;
@@ -59,3 +59,19 @@ export const cupoDisponible = (c: Cliente) => (pagaDeContado(c.tipo) ? 0 : c.cup
 export function validarDevolucion(d: Devolucion, tipo: TipoCliente): void {
   if (tipo !== "tienda_naturista" || d.motivo !== "cristalizada") throw new Error("Lo vendido no se devuelve");
 }
+
+export const veCobros = (rol: Rol) => rol !== "feria";
+
+export function validarPedido({ lineas }: PedidoNuevo): void {
+  for (const l of lineas) {
+    if (!Number.isInteger(l.cantidad) || l.cantidad <= 0) throw new Error("Cantidad inválida");
+    if (l.cantidad < l.entregado) throw new Error("No puede pedir menos de lo ya entregado");
+    if (l.apartado < 0 || l.apartado > l.cantidad - l.entregado) throw new Error("Apartado inválido");
+  }
+}
+
+// Sin señal: un pedido modificado reemplaza al que estaba en la cola.
+export const encolar = (cola: PedidoNuevo[], n: PedidoNuevo) => [...cola.filter((x) => x.pedido.id !== n.pedido.id), n];
+
+export const filtrarCatalogo = (productos: P[], texto: string) =>
+  productos.filter((p) => p.nombre.toLowerCase().includes(texto.trim().toLowerCase()));

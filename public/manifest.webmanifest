@@ -1,0 +1,1 @@
+{ "name": "Apícola Colmena Dorada", "short_name": "Colmena", "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#d99a00", "icons": [{ "src": "/icono.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -47,3 +47,15 @@ describe("reglas de la apícola", () => {
     expect(() => r.validarDevolucion(d, "feria")).toThrow();
   });
 });
+
+describe("reglas de la reunión 2", () => {
+  const n = (cantidad: number, apartado = 0) => ({ pedido: { id: 1, cliente_id: 1, fecha_entrega: "2026-12-20" }, lineas: [{ ...linea, cantidad, apartado }] });
+  it("en la feria no se ven cupos ni deudas", () => expect([r.veCobros("feria"), r.veCobros("vendedor")]).toEqual([false, true]));
+  it("no se aparta más de lo pedido", () => {
+    expect(() => r.validarPedido(n(10, 11))).toThrow("Apartado");
+    expect(() => r.validarPedido(n(0))).toThrow();
+    expect(() => r.validarPedido(n(20, 5))).not.toThrow();
+  });
+  it("modificar sin señal no duplica el pedido", () => expect(r.encolar([n(10)], n(20))).toEqual([n(20)]));
+  it("el catálogo se filtra por nombre", () => expect(r.filtrarCatalogo([miel], " mie ")).toHaveLength(1));
+});

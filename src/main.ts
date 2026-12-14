@@ -7,3 +7,5 @@ const app = mount(App, {
 })
 
 export default app
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js')
